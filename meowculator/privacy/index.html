@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meowculator Privacy Policy</title>
+<meta name="description" content="How Meowculator handles your phone's microphone, your subscription and your meow history.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 15.2c-2.6 0-4.9 1.6-5.6 3.9-.3 1 .5 2 1.6 2h8c1.1 0 1.9-1 1.6-2-.7-2.3-3-3.9-5.6-3.9z" fill="var(--accent-ink)"/>
+        <ellipse cx="7.1" cy="9.4" rx="1.7" ry="2.2" fill="var(--accent-ink)"/>
+        <ellipse cx="16.9" cy="9.4" rx="1.7" ry="2.2" fill="var(--accent-ink)"/>
+        <ellipse cx="12" cy="8.1" rx="1.9" ry="2.5" fill="var(--accent-ink)"/>
+        <ellipse cx="12" cy="12.2" rx="2.6" ry="3.2" fill="var(--accent-ink)"/>
+      </svg>
+    </div>
+    <div>
+      <p class="eyebrow">Meowculator</p>
+      <h1>Privacy Policy</h1>
+    </div>
+  </header>
+
+  <p class="lede">Effective December 9, 2026 (latest update: 7-day free trial for new subscribers, and this policy's new home on our own website). This page explains what Meowculator does with your phone's microphone, your subscription, and the data it counts, in plain terms, not legal boilerplate.</p>
+
+  <div class="callout">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a9 9 0 0 0-9 9v3.6c0 .3.1.6.3.9l1.9 2.5c.5.7 1.4 1 2.2.8l1.6-.5c.4-.1.9 0 1.2.3l1 1c.5.5 1.3.5 1.8 0l1-1c.3-.3.8-.4 1.2-.3l1.6.5c.8.2 1.7-.1 2.2-.8l1.9-2.5c.2-.3.3-.6.3-.9V11a9 9 0 0 0-9-9z"/><path d="M9 10h.01M15 10h.01"/></svg>
+    <p><strong>The short version:</strong> Meowculator listens for meows entirely on your phone. Audio is analyzed on-device and never recorded to a file, uploaded, or sent to us or anyone else. The app has no internet permission, so it technically cannot send your data anywhere. The only outside connection it makes is to the Google Play Store app on your phone, to handle your subscription; that's between you and Google, not us.</p>
+  </div>
+
+  <section>
+    <h2>What the app does</h2>
+    <p>Meowculator counts how many times your cat meows. It listens for sound through the microphone, uses an on-device sound-classification model (YAMNet, running locally with LiteRT, Google's TensorFlow Lite runtime) to recognize meow-like sounds, and adds a tick to your count when it hears one. Meowculator requires an active monthly subscription to use (new subscribers may start with a free trial; see "Your subscription").</p>
+    <p><strong>When it listens is up to you.</strong> By default, it only listens while your phone's screen is on, and listening pauses automatically when your screen turns off. If you turn on <em>Keep counting when locked</em> in Settings (off unless you choose it), it also keeps listening while your phone is locked or the screen is off. In both cases, listening only starts after you open the app, Meowculator shows a "Listening" notification while it listens (unless you have blocked its notifications), and you can switch listening off at any time in Settings. Counting while locked only runs while that notification is allowed: if you block Meowculator's notifications, it goes back to listening only while your screen is on. After your phone restarts, nothing listens until you open the app again; if listening was on before the restart, Meowculator shows one reminder notification that you can tap to open it.</p>
+    <p>In both modes the audio is handled the same way: it is analyzed in memory, on your phone, and discarded straight away. It is never recorded to a file, never uploaded, and never sent to us or anyone else.</p>
+    <p>Settings also has a <em>Sensitivity test</em>: while that screen is open, Meowculator shows how sure it is that each sound is a meow, so you can pick the sensitivity that suits your cat. It handles sound exactly the same way (analyzed in memory and discarded straight away), saves nothing and counts nothing, and stops listening as soon as you leave that screen. Normal counting pauses while it's open and carries on afterwards.</p>
+    <p>Settings also has a <em>Battery saver help</em> page with steps for phones that close apps in the background. Its button only opens your phone's own settings; Meowculator doesn't change any phone settings itself.</p>
+  </section>
+
+  <section>
+    <h2>Permissions we use, and why</h2>
+    <div class="perm-table-wrap">
+      <table class="perm-table">
+        <thead>
+          <tr><th>Permission</th><th>Why Meowculator asks for it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>RECORD_AUDIO</td><td>Required to listen for and classify meow sounds. Audio is processed in memory and discarded immediately; none of it is saved as a file.</td></tr>
+          <tr><td>FOREGROUND_SERVICE / FOREGROUND_SERVICE_MICROPHONE</td><td>Lets listening continue reliably while you're using your phone for something else (and, if you turned on <em>Keep counting when locked</em>, while your phone is locked), with an ongoing notification so you always know it's active.</td></tr>
+          <tr><td>POST_NOTIFICATIONS</td><td>Shows that ongoing "listening" notification, and one "tap to resume" reminder after your phone restarts (only if listening was on). The app doesn't send any other notifications. <em>Keep counting when locked</em> only works while notifications are allowed.</td></tr>
+          <tr><td>RECEIVE_BOOT_COMPLETED</td><td>Lets the app know your phone has restarted, so it can show that one reminder. It doesn't start listening at that point: listening only resumes once you open the app again.</td></tr>
+          <tr><td>com.android.vending.BILLING</td><td>Added by Google Play's billing code. Lets the app ask the Google Play Store app on your phone about your subscription and show Google's purchase screen.</td></tr>
+          <tr><td>ACCESS_NETWORK_STATE</td><td>Added by a Google component inside Google Play's billing code. It only lets that code check whether your phone is online; it can't send anything, because the app has no internet permission (see below).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Meowculator does not have Android's general internet permission. Google Play's billing code includes a Google component that would ask for it (to send Google diagnostic information about billing); Meowculator removes that permission, so neither the app nor anything inside it can send data over the internet. Subscription checks and purchases work over a direct connection to the Google Play Store app on your device, not through our own servers; see "Your subscription" below.</p>
+  </section>
+
+  <section>
+    <h2>Your subscription</h2>
+    <p>Meowculator costs €0.99 per month. New subscribers may get a 7-day free trial first, if Google Play shows it to you on the subscription screen. All billing, including the trial, is handled by Google Play using Google's own Play Billing system: when you subscribe, Meowculator asks Google Play whether your account holds an active subscription, and Google Play tells it yes or no. We never see, receive, or store your payment card details, billing address, or full name; that information stays with Google, governed by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>, not this one. All proceeds go toward the developer's own cat's food and healthcare; see our <a href="../terms/">Terms &amp; Conditions</a> for details.</p>
+    <p>The only thing Meowculator itself keeps, on your device, is whether your last check found an active subscription, used only to skip a repeat check for a moment and never treated as proof on its own.</p>
+  </section>
+
+  <section>
+    <h2>Data we collect</h2>
+    <p>None, off your device, by us. Meowculator has no analytics or advertising software development kits and does not run its own servers. It has no way to show us your meow counts, your audio, or even that you use the app. The one exception, described above, is the subscription check Google Play itself performs when you open the app; that exchange is between your device and Google, and we receive nothing from it beyond a yes/no answer the app already asked for.</p>
+  </section>
+
+  <section>
+    <h2>Data stored on your device</h2>
+    <p>The app keeps a local record, on your phone only, of each meow it counted: when it happened and how loud it was. It also keeps your cat's name (if you gave one), the badges you've earned and when, and your settings. These are used to show your counts, charts, history, and achievement badges. You can export this history yourself as a CSV file at any time from Settings; that file is saved to your own device storage and is not sent anywhere by the app.</p>
+    <p>Meowculator turns off Android's cloud backup for this data. When you set up a new phone by copying directly from your old one, Android may move this data to your new phone; it goes from your phone to your own new phone, never to us.</p>
+    <p>Google Play's billing code may also keep its own small diagnostic log in the app's private storage on your phone. Because the app has no internet permission, that log cannot be sent anywhere, and it is deleted when you uninstall the app.</p>
+  </section>
+
+  <section>
+    <h2>Data sharing</h2>
+    <p>There is nothing for us to share, since nothing about your meow data leaves your device. Meowculator does not sell, rent, or transmit any of that information to third parties. Your subscription and payment information is shared only with Google Play, as described above, because that's who processes the payment.</p>
+  </section>
+
+  <section>
+    <h2>This website</h2>
+    <p>This website is hosted by GitHub Pages. We don't add analytics, advertising, cookies, or outside fonts to it. GitHub may log visitors' IP addresses for security, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>; we don't receive those logs.</p>
+  </section>
+
+  <section>
+    <h2>Children's privacy</h2>
+    <p>Meowculator does not knowingly collect personal information from anyone, including children, because it does not collect personal information at all: everything it processes stays on-device, aside from the subscription check Google Play performs directly.</p>
+  </section>
+
+  <section>
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, the update will be posted on this same page with a new effective date at the top.</p>
+  </section>
+
+  <footer>
+    Questions about this policy or the app can be sent to <a href="mailto:panavasapps@gmail.com">panavasapps@gmail.com</a>. See also our <a href="../terms/">Terms &amp; Conditions</a>.
+  </footer>
+</div>
+</body>
+</html>
